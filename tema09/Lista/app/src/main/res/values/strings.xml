@@ -3,4 +3,5 @@
     <string name="imagen_elemento">Imagen del elemento</string>
     <string name="cabecera">Mis juegos Pokemon</string>
     <string name="error_json">Error en la lectura de datos</string>
+    <string name="error_connect">Error en la conexión, no se ha podido conectar</string>
 </resources>
