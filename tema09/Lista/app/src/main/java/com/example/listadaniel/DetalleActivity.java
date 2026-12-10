@@ -1,13 +1,14 @@
 package com.example.listadaniel;
 
 import static android.content.ContentValues.TAG;
+import static android.view.View.GONE;
 
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -53,6 +54,7 @@ public class DetalleActivity extends AppCompatActivity {
         ImageView ivImagen = findViewById(R.id.imagenPokemon);
         TextView tvTitulo = findViewById(R.id.tvTitulo);
         TextView tvAnio = findViewById(R.id.tvSubtitulo);
+        TextView tvMensajeError = findViewById(R.id.tvMensajeError);
 
         RequestQueue cola = Volley.newRequestQueue(this);
         JsonObjectRequest peticion = new JsonObjectRequest(Request.Method.GET, url, null,
@@ -67,7 +69,16 @@ public class DetalleActivity extends AppCompatActivity {
                         Log.e(TAG, "JSON inesperado", e);
                     }
                 },
-                error -> Toast.makeText(this, R.string.error_connect, Toast.LENGTH_LONG).show());
+                error -> {
+                    tvTitulo.setVisibility(GONE);
+                    tvAnio.setVisibility(GONE);
+                    tvMensajeError.setVisibility(View.VISIBLE);
+                    if (error.networkResponse != null && error.networkResponse.statusCode == 404) {
+                        tvMensajeError.setText(R.string.error_404);
+                    } else {
+                        tvMensajeError.setText(R.string.error_connect);
+                    }
+                });
         cola.add(peticion);
     }
     @Override

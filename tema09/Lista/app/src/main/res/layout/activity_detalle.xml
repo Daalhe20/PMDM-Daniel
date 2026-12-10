@@ -51,4 +51,17 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvTitulo" />
 
+    <TextView
+        android:id="@+id/tvMensajeError"
+        android:layout_width="404dp"
+        android:layout_height="48dp"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        android:text="@string/error_404"
+        android:textAlignment="center"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvSubtitulo" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
