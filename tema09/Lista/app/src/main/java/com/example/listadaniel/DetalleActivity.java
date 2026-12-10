@@ -1,6 +1,13 @@
 package com.example.listadaniel;
 
+import static android.content.ContentValues.TAG;
+
+import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,7 +15,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+import com.bumptech.glide.Glide;
 import com.google.android.material.appbar.MaterialToolbar;
+
+import org.json.JSONException;
 
 public class DetalleActivity extends AppCompatActivity {
 
@@ -25,11 +39,36 @@ public class DetalleActivity extends AppCompatActivity {
             return insets;
         });
 
+        int id = getIntent().getIntExtra(EXTRA_ID, -1);
+        String url = Uri.parse("http://10.0.2.2/api/ver.php").buildUpon()
+                .appendQueryParameter("id", String.valueOf(id))
+                .build().toString();
+
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
+
+        ImageView ivImagen = findViewById(R.id.imagenPokemon);
+        TextView tvTitulo = findViewById(R.id.tvTitulo);
+        TextView tvAnio = findViewById(R.id.tvSubtitulo);
+
+        RequestQueue cola = Volley.newRequestQueue(this);
+        JsonObjectRequest peticion = new JsonObjectRequest(Request.Method.GET, url, null,
+                pokemon -> {
+                    try {
+                        String titulo = pokemon.getString("titulo");
+                        tvTitulo.setText(titulo);
+                        tvAnio.setText(pokemon.getString("anio"));
+                        Glide.with(this).load(pokemon.getString("imagen")).into(ivImagen);
+                        getSupportActionBar().setTitle(titulo);
+                    } catch (JSONException e) {
+                        Log.e(TAG, "JSON inesperado", e);
+                    }
+                },
+                error -> Toast.makeText(this, R.string.error_connect, Toast.LENGTH_LONG).show());
+        cola.add(peticion);
     }
     @Override
     public boolean onSupportNavigateUp() {
