@@ -80,6 +80,7 @@ public class MainActivity extends AppCompatActivity {
             for (int i = 0; i < array.length(); i++) {
                 JSONObject objeto = array.getJSONObject(i);
                 pokemons.add(new Pokemon(
+                        objeto.getInt("id"),
                         objeto.getString("titulo"),
                         objeto.getString("anio"),
                         objeto.getString("imagen")));

@@ -1,4 +1,5 @@
 package com.example.listadaniel;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,10 +33,11 @@ public class AdaptadorPokemon
         holder.tvTitulo.setText(pokemon.getTitulo());
         holder.tvSubtitulo.setText(pokemon.getAnio());
         Glide.with(holder.itemView).load(pokemon.getImagen()).into(holder.ivImagen);
-        holder.itemView.setOnClickListener(v ->
-                Toast.makeText(v.getContext(),
-                        pokemon.getTitulo(),
-                        Toast.LENGTH_SHORT).show());
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), DetalleActivity.class);
+            intent.putExtra(DetalleActivity.EXTRA_ID, pokemon.getId());
+            v.getContext().startActivity(intent);
+        });
     }
     @Override
     public int getItemCount() {
